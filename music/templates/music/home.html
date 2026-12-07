@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Library</title>
+  </head>
+  <body>
+    <h1>Music Library</h1>
+    <p>Discover albums, explore genres, and share your thoughts on music.</p>
+
+    <h2>Latest Albums</h2>
+
+    {% for album in albums %}
+    <div>
+      <h3>{{ album.title }}</h3>
+      <p>Artist: {{ album.artist }}</p>
+      <p>Year: {{ album.release_year }}</p>
+      <p>Genre: {{ album.genre.name }}</p>
+      <p>{{ album.description }}</p>
+    </div>
+    <hr />
+    {% empty %}
+    <p>No albums have been added yet.</p>
+    {% endfor %}
+  </body>
+</html>
