@@ -1,38 +1,68 @@
 {% extends 'music/base.html' %}
-{% block title %}Home | Music Library{%endblock%}
+
+{% block title %}Home | Music Library{% endblock %}
+
 {% block content %}
 
-<h1>Discover Your Next Favorite Album</h1>
+<section class="hero">
+    <h1>Discover Your Next Favorite Album</h1>
+    <p>Explore music, discover new artists, and share your opinions.</p>
+</section>
 
-<p>Explore music, discover new artists, and share your opinions.</p>
+<section class="search-section">
 
-<h2>Latest Albums</h2>
-<form method="GET" action="{% url 'home' %}">
+    <form method="GET" action="{% url 'home' %}">
+        <input
+            type="text"
+            name="q"
+            placeholder="Search albums..."
+            value="{{ query|default:'' }}"
+        >
 
-    <input
-        type="text"
-        name="q"
-        placeholder="Search albums..."
-        value="{{ query|default:'' }}"
-    >
+        <button type="submit">Search</button>
+    </form>
 
-    <button type="submit">Search</button>
+</section>
 
-</form>
+<section class="albums-section">
 
-<br>
-{% for album in albums %}
-<div class="album-card">
-  <h3>
-    <a href="{% url 'album_detail' album.pk %}">
-        {{ album.title }}
-    </a>
-</h3>
-  <p>Artist: {{ album.artist }}</p>
-  <p>Year: {{ album.release_year }}</p>
-  <p>Genre: {{ album.genre.name }}</p>
-  <p>{{ album.description }}</p>
-</div>
-{% empty %}
-<p>No albums have been added yet.</p>
-{% endfor %} {% endblock %}
+    <h2>Latest Albums</h2>
+
+    {% if albums %}
+
+        <div class="album-grid">
+
+            {% for album in albums %}
+
+                <div class="album-card">
+
+                    <h3>
+                        <a href="{% url 'album_detail' album.pk %}">
+                            {{ album.title }}
+                        </a>
+                    </h3>
+
+                    <p>Artist: {{ album.artist }}</p>
+                    <p>Year: {{ album.release_year }}</p>
+                    <p>Genre: {{ album.genre.name }}</p>
+                    <p>{{ album.description }}</p>
+
+                    <a href="{% url 'album_detail' album.pk %}">
+                        View Album →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No albums found. Try another search!</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
