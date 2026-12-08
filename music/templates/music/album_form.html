@@ -1,0 +1,26 @@
+{% extends 'music/base.html' %}
+
+{% block title %}Add Album | Music Library{% endblock %}
+
+{% block content %}
+
+<div class="album-card">
+
+    <h1>Add a New Album</h1>
+    <p>Share an album you love with the Music Library community.</p>
+
+    <br>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <br>
+
+        <button type="submit">Add Album</button>
+    </form>
+
+</div>
+
+{% endblock %}

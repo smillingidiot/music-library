@@ -1,0 +1,31 @@
+{% extends 'music/base.html' %}
+
+{% block title %}Login | Music Library{% endblock %}
+
+{% block content %}
+
+<div class="album-card">
+
+    <h1>Welcome Back</h1>
+    <p>Log in to your Music Library account.</p>
+
+    <br>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">Log In</button>
+    </form>
+
+    <br>
+
+    <p>
+        Don't have an account?
+        <a href="{% url 'register' %}">Create one</a>
+    </p>
+
+</div>
+
+{% endblock %}

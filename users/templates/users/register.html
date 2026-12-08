@@ -1,0 +1,40 @@
+{% extends 'music/base.html' %}
+
+{% block title %}Create Account | Music Library{% endblock %}
+
+{% block content %}
+
+<div class="album-card">
+
+    <h1>Create Your Account</h1>
+    <p>Join the Music Library community!</p>
+
+    <br>
+
+    {% if form.errors %}
+        <div style="color: #ff7777; margin-bottom: 20px;">
+            <h3>Please correct these errors:</h3>
+            {{ form.errors }}
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <br>
+
+    <p>
+        Already have an account?
+        <a href="{% url 'login' %}">Log in</a>
+    </p>
+
+</div>
+
+{% endblock %}

@@ -1,27 +1,27 @@
 {% extends 'music/base.html' %}
+
 {% block title %}{{ album.title }} | Music Library{% endblock %}
+
 {% block content %}
 
 <div class="album-card">
-  <h1>{{ album.title }}</h1>
 
-  <h3>{{ album.artist }}</h3>
+    <h1>{{ album.title }}</h1>
+    <h3>{{ album.artist }}</h3>
 
-  <p><strong>Release year:</strong> {{ album.release_year }}</p>
+    <p><strong>Release year:</strong> {{ album.release_year }}</p>
+    <p><strong>Genre:</strong> {{ album.genre.name }}</p>
 
-  <p><strong>Genre:</strong> {{ album.genre.name }}</p>
+    <br>
 
-  <br />
+    <h3>About this album</h3>
+    <p>{{ album.description }}</p>
 
-  <h3>About this album</h3>
+    <br>
 
-  <p>{{ album.description }}</p>
+    <a href="{% url 'home' %}">← Back to albums</a>
 
-  <br />
-
-  <a href="{% url 'home' %}">← Back to albums</a>
 </div>
-<hr>
 
 <br>
 
@@ -30,13 +30,9 @@
 {% for review in reviews %}
 
     <div class="album-card">
-
         <h3>{{ review.author.username }}</h3>
-
         <p>Rating: {{ review.rating }}/5</p>
-
         <p>{{ review.comment }}</p>
-
     </div>
 
 {% empty %}
@@ -44,4 +40,29 @@
     <p>No reviews yet. Be the first to review this album!</p>
 
 {% endfor %}
+
+<br>
+
+<div class="album-card">
+
+    <h2>Write a Review</h2>
+
+    {% if user.is_authenticated %}
+
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">Submit Review</button>
+        </form>
+
+    {% else %}
+
+        <p>Please log in to write a review.</p>
+
+    {% endif %}
+
+</div>
+
 {% endblock %}
