@@ -1,0 +1,47 @@
+{% extends 'music/base.html' %}
+{% block title %}{{ album.title }} | Music Library{% endblock %}
+{% block content %}
+
+<div class="album-card">
+  <h1>{{ album.title }}</h1>
+
+  <h3>{{ album.artist }}</h3>
+
+  <p><strong>Release year:</strong> {{ album.release_year }}</p>
+
+  <p><strong>Genre:</strong> {{ album.genre.name }}</p>
+
+  <br />
+
+  <h3>About this album</h3>
+
+  <p>{{ album.description }}</p>
+
+  <br />
+
+  <a href="{% url 'home' %}">← Back to albums</a>
+</div>
+<hr>
+
+<br>
+
+<h2>Reviews</h2>
+
+{% for review in reviews %}
+
+    <div class="album-card">
+
+        <h3>{{ review.author.username }}</h3>
+
+        <p>Rating: {{ review.rating }}/5</p>
+
+        <p>{{ review.comment }}</p>
+
+    </div>
+
+{% empty %}
+
+    <p>No reviews yet. Be the first to review this album!</p>
+
+{% endfor %}
+{% endblock %}

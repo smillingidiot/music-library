@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block title %}Music Library{% endblock %}</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: #121212;
+        color: #ffffff;
+        font-family: Arial, sans-serif;
+      }
+
+      nav {
+        background-color: #202020;
+        padding: 22px 8%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      nav h2 {
+        color: #9b8afb;
+      }
+
+      nav a {
+        color: #ffffff;
+        text-decoration: none;
+        margin-left: 20px;
+      }
+
+      nav a:hover {
+        color: #9b8afb;
+      }
+
+      .container {
+        width: 84%;
+        margin: 40px auto;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin-bottom: 15px;
+      }
+
+      p {
+        color: #bdbdbd;
+        line-height: 1.6;
+      }
+
+      .album-card {
+        background-color: #202020;
+        padding: 22px;
+        border-radius: 12px;
+        margin: 20px 0;
+      }
+
+      footer {
+        text-align: center;
+        padding: 25px;
+        color: #888888;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav>
+      <h2>♫ Music Library</h2>
+
+      <div>
+        <a href="{% url 'home' %}">Home</a>
+        <a href="#">Genres</a>
+        <a href="#">Login</a>
+      </div>
+    </nav>
+
+    <main class="container">{% block content %} {% endblock %}</main>
+
+    <footer>
+      <p>Music Library © 2026 | Discover music. Share your passion.</p>
+    </footer>
+  </body>
+</html>
