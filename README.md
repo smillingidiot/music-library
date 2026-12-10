@@ -66,3 +66,9 @@ The project includes sample genres, albums, reviews, and user accounts for demon
 ## Author
 
 Created as an individual Django final project.
+
+## Screenshots
+
+### Homepage
+
+![Music Library Homepage](screenshots/homepage.png)
