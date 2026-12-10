@@ -65,3 +65,37 @@ def album_create(request):
         form = AlbumForm()
 
     return render(request, 'music/album_form.html', {'form': form})
+@login_required
+def album_edit(request, pk):
+    album = get_object_or_404(Album, pk=pk)
+
+    if album.author != request.user:
+        return redirect('album_detail', pk=album.pk)
+
+    if request.method == 'POST':
+        form = AlbumForm(request.POST, instance=album)
+
+        if form.is_valid():
+            form.save()
+            return redirect('album_detail', pk=album.pk)
+    else:
+        form = AlbumForm(instance=album)
+
+    return render(request, 'music/album_form.html', {
+        'form': form,
+        'title': 'Edit Album'
+    })
+@login_required
+def album_delete(request, pk):
+    album = get_object_or_404(Album, pk=pk)
+
+    if album.author != request.user:
+        return redirect('album_detail', pk=album.pk)
+
+    if request.method == 'POST':
+        album.delete()
+        return redirect('home')
+
+    return render(request, 'music/album_confirm_delete.html', {
+        'album': album
+    })

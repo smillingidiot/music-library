@@ -1,0 +1,27 @@
+{% extends 'music/base.html' %}
+{% block title %}Delete Album | Music Library{%endblock %}
+{% block content %}
+
+<div class="album-card">
+  <h1>Delete Album</h1>
+
+  <p>
+    Are you sure you want to delete
+    <strong>{{ album.title }}</strong>
+    by {{ album.artist }}?
+  </p>
+
+  <p>This action cannot be undone.</p>
+
+  <br />
+
+  <form method="POST">
+    {% csrf_token %}
+
+    <button type="submit">Yes, Delete Album</button>
+
+    <a href="{% url 'album_detail' album.pk %}"> Cancel </a>
+  </form>
+</div>
+
+{% endblock %}
