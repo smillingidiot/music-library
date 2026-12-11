@@ -72,3 +72,9 @@ Created as an individual Django final project.
 ### Homepage
 
 ![Music Library Homepage](screenshots/homepage.png)
+## Demo Account
+
+Username: musicdemo  
+Password: amoamoamo123
+
+The demo account can browse albums, add albums, and write reviews.
